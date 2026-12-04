@@ -16,7 +16,7 @@ function CandleChart() {
 
 type Particle = { x: number; y: number; r: number; speed: number; phase: number; sway: number; alpha: number; bokeh: boolean; vx: number; vy: number; star: boolean }
 type Spark = { x: number; y: number; vx: number; vy: number; life: number; max: number }
-function GoldParticles({ count = 90 }: { count?: number }) {
+function GoldParticles({ count = 50 }: { count?: number }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
     const canvas = canvasRef.current; if (!canvas) return
