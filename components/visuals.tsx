@@ -24,14 +24,25 @@ function GoldParticles({ count = 90 }: { count?: number }) {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
     let width = 0, height = 0, frame = 0, last = 0
     let pointer: { x: number; y: number } | null = null
+    let lastTrail = 0
     let sparks: Spark[] = []
     const particles: Particle[] = []
     const sprite = document.createElement('canvas'); sprite.width = sprite.height = 128
     const s = sprite.getContext('2d')!; const gradient = s.createRadialGradient(64,64,0,64,64,64); gradient.addColorStop(0,'rgba(255,250,228,1)'); gradient.addColorStop(.16,'rgba(246,222,150,.95)'); gradient.addColorStop(.42,'rgba(212,175,55,.32)'); gradient.addColorStop(1,'rgba(212,175,55,0)'); s.fillStyle = gradient; s.fillRect(0,0,128,128)
     const make = (): Particle => { const bokeh = Math.random() < .14; return { x: Math.random()*width, y: Math.random()*height, r: bokeh ? 9 + Math.random()*14 : .9 + Math.random()*2.3, speed: bokeh ? .08 + Math.random()*.16 : .22 + Math.random()*.6, phase: Math.random()*7, sway: Math.random()*2, alpha: bokeh ? .22 + Math.random()*.3 : .55 + Math.random()*.45, bokeh, vx: 0, vy: 0, star: Math.random() < .14 } }
     const resize = () => { width = window.innerWidth; height = window.innerHeight; const dpr = Math.min(window.devicePixelRatio || 1, 2); canvas.width = width*dpr; canvas.height = height*dpr; canvas.style.width = `${width}px`; canvas.style.height = `${height}px`; ctx.setTransform(dpr,0,0,dpr,0,0); if (!particles.length) for (let i=0;i<count;i++) particles.push(make()) }
-    const move = (e: PointerEvent) => { pointer = { x: e.clientX, y: e.clientY } }
-    const down = (e: PointerEvent) => { move(e); for(let i=0;i<26;i++) { const a = Math.random()*Math.PI*2, speed=1.2+Math.random()*3.2, life=35+Math.random()*40; sparks.push({ x:e.clientX,y:e.clientY,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed-1,life,max:life }) } }
+    const addSparks = (x: number, y: number, amount: number, speedScale = 1) => {
+      if (reduced.matches) return
+      for (let i = 0; i < amount && sparks.length < 120; i++) {
+        const a = Math.random() * Math.PI * 2, speed = (1.2 + Math.random() * 3.2) * speedScale, life = 35 + Math.random() * 40
+        sparks.push({ x, y, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed - 1, life, max: life })
+      }
+    }
+    const move = (e: PointerEvent) => {
+      pointer = { x: e.clientX, y: e.clientY }
+      if (e.timeStamp - lastTrail > 45) { addSparks(e.clientX, e.clientY, 2, .35); lastTrail = e.timeStamp }
+    }
+    const down = (e: PointerEvent) => { pointer = { x: e.clientX, y: e.clientY }; addSparks(e.clientX, e.clientY, 26) }
     const up = (e: PointerEvent) => { if (e.pointerType === 'touch') pointer = null }
     const leave = () => { pointer = null }
     const draw = (time: number) => { const dt = Math.min(3, (time - (last || time))/16.67); last=time; ctx.clearRect(0,0,width,height); ctx.globalCompositeOperation='lighter'; if(pointer && !reduced.matches) { ctx.globalAlpha=.12; ctx.drawImage(sprite,pointer.x-110,pointer.y-110,220,220) }
