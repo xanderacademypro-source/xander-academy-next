@@ -1,4 +1,4 @@
-import { ArrowUpRight, Crown, LockKeyhole, Play, ShieldCheck, TrendingUp, Users } from 'lucide-react'
+import { ArrowUpRight, Crown, LockKeyhole, Play, Users } from 'lucide-react'
 import Link from 'next/link'
 import { Background, Ticker } from '@/components/visuals'
 import { Countdown } from '@/components/countdown'
@@ -6,8 +6,6 @@ import { Countdown } from '@/components/countdown'
 const links = [
   { title: 'Comunidad gratis', subtitle: 'Aprende y crece junto a otros traders', icon: Users, href: '#' },
   { title: 'YouTube', subtitle: 'Trading en vivo y aprendizaje', icon: Play, href: '#' },
-  { title: 'APEX', subtitle: 'Fondeo con descuento', icon: ShieldCheck, href: '#' },
-  { title: 'Alpha Futures', subtitle: 'Fondeo con descuento', icon: TrendingUp, href: '#' },
 ] as const
 export default function Page() {
   return <><Background /><Ticker /><main className="home-column">
