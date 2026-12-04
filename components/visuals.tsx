@@ -3,8 +3,7 @@
 import { useEffect, useRef } from 'react'
 
 export function Ticker() {
-  const text = 'XANDER ACADEMY PRO  ◆  TRADING EN VIVO  ◆  NASDAQ 100 FUTURES  ◆  MENTORÍA 1 A 1  ◆  DISCIPLINA Y VISIÓN  ◆  '
-  return <div className="ticker" aria-hidden="true"><div className="ticker-track"><span>{text}</span><span>{text}</span></div></div>
+  return <div className="ticker" aria-hidden="true"><div className="ticker-track">{[0, 1].map(copy => <span key={copy}>XANDER ACADEMY PRO{'  ◆  '}TRADING EN <span className="ticker-live">VIVO</span>{'  ◆  '}<span className="ticker-highlight">NASDAQ 100 FUTURES</span>{'  ◆  '}MENTORÍA 1 A 1{'  ◆  '}<span className="ticker-highlight">DISCIPLINA Y VISIÓN</span>{'  ◆  '}</span>)}</div></div>
 }
 function GridBackground() { return <div className="grid-background"><span className="cross cross-one">+</span><span className="cross cross-two">+</span><span className="cross cross-three">+</span></div> }
 function CandleChart() {
