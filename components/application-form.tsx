@@ -1,0 +1,13 @@
+'use client'
+import { useState } from 'react'
+import { ArrowRight, CheckCircle2, LockKeyhole } from 'lucide-react'
+
+export function ApplicationForm(){
+  const [status,setStatus]=useState<'idle'|'sending'|'success'|'error'>('idle')
+  const [message,setMessage]=useState('')
+  async function submit(event:React.FormEvent<HTMLFormElement>){event.preventDefault();const form=event.currentTarget;setStatus('sending');setMessage('');const data=new FormData(form)
+    try{const response=await fetch('/api/postulacion',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:data.get('name'),whatsapp:data.get('whatsapp'),email:data.get('email'),consent:data.get('consent')==='on',website:data.get('website')})});const result=await response.json();if(!response.ok)throw new Error(result.error||'No se pudo enviar tu postulación.');setStatus('success');form.reset()}catch(error){setMessage(error instanceof Error?error.message:'Ocurrió un error. Inténtalo de nuevo.');setStatus('error')}
+  }
+  if(status==='success') return <div className="success-message" role="status"><CheckCircle2 size={28}/><h3>¡Postulación enviada!</h3><p>Gracias por dar este paso. Nuestro equipo se pondrá en contacto contigo.</p></div>
+  return <form className="application-form" onSubmit={submit}><label htmlFor="name">Nombre completo <span>*</span></label><input id="name" name="name" placeholder="¿Cómo te llamas?" autoComplete="name" required minLength={2} maxLength={100}/><label htmlFor="whatsapp">WhatsApp <span>*</span></label><input id="whatsapp" name="whatsapp" type="tel" placeholder="+57 300 000 0000" autoComplete="tel" required minLength={7} maxLength={25}/><label htmlFor="email">Correo electrónico <span>*</span></label><input id="email" name="email" type="email" placeholder="tu@correo.com" autoComplete="email" required maxLength={254}/><div className="honeypot" aria-hidden="true"><label htmlFor="website">Sitio web</label><input id="website" name="website" tabIndex={-1} autoComplete="off"/></div><label className="consent"><input type="checkbox" name="consent" required/><span>Acepto que Xander Academy Pro me contacte por WhatsApp o correo, me envíe comunicaciones de marketing y trate mis datos para gestionar mi postulación.</span></label><button className="submit-button" disabled={status==='sending'} type="submit">{status==='sending'?'ENVIANDO...':'ENVIAR MI POSTULACIÓN'} <ArrowRight size={17}/></button>{status==='error'&&<p className="form-error" role="alert">{message}</p>}<p className="privacy-note"><LockKeyhole size={13}/> Tu información será tratada de forma confidencial.</p></form>
+}
