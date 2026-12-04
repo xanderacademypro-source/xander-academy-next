@@ -1,15 +1,8 @@
 import Link from 'next/link'
-import { ArrowLeft, Crown, Sparkles, Target, Users } from 'lucide-react'
-import { Background, Ticker } from '@/components/atmosphere'
-import { Countdown } from '@/components/countdown'
+import { ArrowLeft, Crown, LockKeyhole, Sparkles } from 'lucide-react'
+import { Background, Ticker } from '@/components/visuals'
 import { ApplicationForm } from '@/components/application-form'
-
-export default function Postulacion() {
-  return <main className="site-shell font-sans"><Background/><Ticker/><div className="application-column">
-    <Link href="/" className="back-link"><ArrowLeft size={16}/> VOLVER A INICIO</Link>
-    <header className="application-header"><div className="mini-mark font-serif">XA</div><p className="eyebrow">XANDER ACADEMY PRO · MENTORÍA EXCLUSIVA</p><h1 className="font-serif">Tu siguiente nivel<br/><em>comienza aquí.</em></h1><p>Un espacio de acompañamiento personalizado para construir una base sólida y avanzar con intención en tu camino en el trading.</p></header>
-    <div className="benefit-row"><span><Target size={16}/> Enfoque personalizado</span><span><Users size={16}/> Mentoría 1 a 1</span><span><Sparkles size={16}/> Comunidad</span></div>
-    <section className="application-card" aria-labelledby="form-title"><div className="application-card-top"><span className="icon-box"><Crown size={20}/></span><div><span className="featured-kicker">DA EL PRIMER PASO</span><h2 id="form-title" className="font-serif">Postula a la mentoría</h2></div></div><p className="form-intro">Déjanos tus datos y nuestro equipo se pondrá en contacto contigo para contarte más.</p><Countdown/><ApplicationForm/></section>
-    <footer><span className="footer-mark font-serif">XANDER ACADEMY PRO</span><span>TRADING · MENTALIDAD · DISCIPLINA</span><p>La educación no garantiza resultados financieros.</p></footer>
-  </div></main>
+import { Countdown } from '@/components/countdown'
+export default function PostulacionPage() {
+  return <><Background /><Ticker /><main className="application-column"><Link className="back-link" href="/"><ArrowLeft size={16} /> VOLVER AL INICIO</Link><header className="application-header reveal"><div className="small-emblem"><Crown size={22} /></div><p className="eyebrow">XANDER ACADEMY PRO · MENTORÍA PRIVADA</p><h1 className="application-title font-serif">El siguiente paso<br /><em>es tuyo.</em></h1><p>Un espacio personalizado para llevar tu mentalidad y tu operativa al siguiente nivel.</p></header><div className="application-divider"><span /><Sparkles size={16} /><span /></div><section className="form-panel reveal delay-one"><div className="form-top"><div><p className="eyebrow">MENTORÍA 1 A 1</p><h2 className="font-serif">Postula ahora</h2></div><span className="form-lock"><LockKeyhole size={14} /> PRIVADO</span></div><p className="form-description">Déjanos tus datos y nos pondremos en contacto contigo para conocer tus objetivos.</p><ApplicationForm /></section><Countdown /><footer className="site-footer"><span className="footer-mark font-serif">XANDER ACADEMY PRO</span><p>El trading implica riesgos. El contenido es educativo y no constituye asesoramiento financiero.</p></footer></main></>
 }
