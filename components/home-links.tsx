@@ -6,7 +6,7 @@ import Link from 'next/link'
 
 const links = [
   { title: 'Comunidad gratis', subtitle: 'Aprende y crece junto a otros traders', icon: Users, href: '#' },
-  { title: 'YouTube', subtitle: 'Trading en vivo y aprendizaje', icon: Play, href: '#' },
+  { title: 'YouTube', subtitle: 'Trading en vivo y aprendizaje', icon: Play, href: 'https://www.youtube.com/@XanderAcademy' },
 ] as const
 
 export function HomeLinks() {
@@ -49,7 +49,7 @@ export function HomeLinks() {
 
   return <section className="links-section reveal delay-one" aria-label="Enlaces de Xander Academy Pro">
     <div className="section-heading"><span>EXPLORA LA ACADEMIA</span><span>✦</span></div>
-    <Link href="/postulacion" className={`featured-wrap ${active === 0 ? 'link-highlighted' : ''}`} {...interactions(0)}>
+    <Link href="https://mentoria.xanderacademypro.com/" className={`featured-wrap ${active === 0 ? 'link-highlighted' : ''}`} {...interactions(0)}>
       <div className="featured-card"><div className="icon-box featured-icon"><Crown size={21} /></div><div className="link-copy"><div className="feature-label">ACCESO EXCLUSIVO</div><strong>Mentoría 1 a 1</strong><span>Trabajemos juntos en tu evolución</span></div><ArrowUpRight className="link-arrow" size={19} /></div>
     </Link>
     <div className="application-note"><LockKeyhole size={12} /> POSTULACIÓN REQUERIDA <span /> CUPOS LIMITADOS</div>
