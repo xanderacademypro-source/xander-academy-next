@@ -14,9 +14,6 @@ export default function Page() {
           <MentorPortrait />
           <div className="brand-info">
             <p className="eyebrow brand-kicker">TRADING CON PROPÓSITO</p>
-            <h1 className="brand-title font-serif">
-              Xander <span>Academy Pro</span>
-            </h1>
             <div className="handle">
               <span />
               @XANDER.SG
@@ -24,9 +21,8 @@ export default function Page() {
               <span />
             </div>
             <p className="intro">
-              Tu siguiente nivel en el trading
+              +6 años operando los mercados
               <br />
-              empieza con una decisión.
             </p>
           </div>
         </header>

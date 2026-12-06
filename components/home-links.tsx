@@ -9,7 +9,7 @@ const links = [
     title: "Comunidad gratis",
     subtitle: "Aprende y crece junto a otros traders",
     icon: Users,
-    href: "#",
+    href: "https://chat.whatsapp.com/EEKoeQITqiC2PRGRpvDRHJ?mode=gi_t",
   },
   {
     title: "YouTube",
