@@ -1,5 +1,9 @@
 pmOnFail: ignore
 
 minimumReleaseAgeExclude:
-  - '@next/*'
+  - "@next/*"
   - next
+
+allowBuilds:
+  "@firebase/util": false
+  protobufjs: false

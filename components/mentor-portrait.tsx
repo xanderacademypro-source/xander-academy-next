@@ -7,5 +7,5 @@ export function MentorPortrait() {
         fetchPriority="high"
       />
     </div>
-  )
+  );
 }
