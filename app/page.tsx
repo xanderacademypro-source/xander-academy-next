@@ -1,7 +1,6 @@
 import { BadgeCheck } from "lucide-react";
 import { HomeLinks } from "@/components/home-links";
 import { Background, Ticker } from "@/components/visuals";
-import { Countdown } from "@/components/countdown";
 import { MentorPortrait } from "@/components/mentor-portrait";
 
 export default function Page() {
@@ -27,7 +26,6 @@ export default function Page() {
           </div>
         </header>
         <HomeLinks />
-        <Countdown />
         <footer className="site-footer">
           <span>DISCIPLINA · CRITERIO PROPIO · EVOLUCIÓN CONSTANTE</span>
           <p>

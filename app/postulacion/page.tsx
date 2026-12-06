@@ -22,6 +22,7 @@ export default function PostulacionPage() {
           <MentorPortrait />
           <div className="wizard-brand">
             <p>MENTORÍA PRIVADA · 1 A 1</p>
+            <div className="wizard-brand-name font-serif">Xander <em>Academy</em></div>
             <span>Tu siguiente nivel comienza aquí.</span>
           </div>
         </header>

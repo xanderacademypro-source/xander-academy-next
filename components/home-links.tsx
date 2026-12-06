@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Crown, LockKeyhole, Play, Users } from "lucide-react";
 import Link from "next/link";
+import { Countdown } from "@/components/countdown";
 
 const links = [
   {
@@ -28,7 +29,7 @@ export function HomeLinks() {
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const timer = window.setInterval(() => {
-      if (!paused.current && !motion.matches) setActive((index) => (index + 1) % 3);
+      if (!paused.current && !motion.matches) setActive((index) => (index + 1) % 4);
     }, 2000);
     return () => {
       window.clearInterval(timer);
@@ -72,7 +73,7 @@ export function HomeLinks() {
         <span>✦</span>
       </div>
       <Link
-        href="https://mentoria.xanderacademypro.com/"
+        href="/postulacion"
         className={`featured-wrap ${active === 0 ? "link-highlighted" : ""}`}
         {...interactions(0)}
       >
@@ -108,6 +109,7 @@ export function HomeLinks() {
           <ArrowUpRight className="link-arrow" size={18} />
         </a>
       ))}
+      <Countdown highlighted={active === 3} {...interactions(3)} />
     </section>
   );
 }
