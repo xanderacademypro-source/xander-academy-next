@@ -2,7 +2,9 @@
 import { useEffect, useState } from "react";
 import useSWR from "swr";
 import { Clock3 } from "lucide-react";
+
 const fetcher = (url: string) => fetch(url, { cache: "no-store" }).then((r) => r.json());
+
 export function Countdown() {
   const { data } = useSWR<{ date: string | null; open: boolean }>("/api/countdown", fetcher, {
     refreshInterval: 30000,
