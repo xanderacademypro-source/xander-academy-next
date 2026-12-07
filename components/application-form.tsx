@@ -215,7 +215,16 @@ function Details({ question }: { question: ApplicationQuestion }) {
           {question.steps.map((step, index) => (
             <li key={step}>
               <span>{index + 1}</span>
-              {step}
+              <div>
+                {step.split("\n").map((line, lineIndex) => (
+                  <span
+                    className={lineIndex === 0 ? "wizard-step-title" : "wizard-step-detail"}
+                    key={line}
+                  >
+                    {line}
+                  </span>
+                ))}
+              </div>
             </li>
           ))}
         </ol>
@@ -223,17 +232,26 @@ function Details({ question }: { question: ApplicationQuestion }) {
       {question.tagline && <p className="wizard-tagline">{question.tagline}</p>}
       {question.guarantee && (
         <div className="wizard-guarantee">
-          <strong>Mi garantía</strong>
-          <p>{question.guarantee}</p>
+          <strong>Mi Compromiso</strong>
+          <p>
+            {question.guarantee.split("\n").map((line, index) => (
+              <span
+                className={index === 0 ? "wizard-guarantee-title" : "wizard-guarantee-detail"}
+                key={line}
+              >
+                {line}
+              </span>
+            ))}
+          </p>
         </div>
       )}
       {question.price && (
         <div className="wizard-price">
           <span>Inversión</span>
           <strong>
-            $999 <small>USD</small>
+            $799 <small>USD</small>
           </strong>
-          <p>Mentoría 1 a 1 · 6 meses de acompañamiento</p>
+          <p>Mentoría 1 a 1 · 3 meses de acompañamiento</p>
         </div>
       )}
       {question.question && <h2 className="wizard-subquestion">{question.question}</h2>}

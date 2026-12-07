@@ -8,7 +8,7 @@ export function Ticker() {
       <div className="ticker-track">
         {[0, 1].map((copy) => (
           <span key={copy}>
-            XANDER ACADEMY PRO{"  ◆  "}TRADING EN <span className="ticker-live">VIVO</span>
+            XANDER ACADEMY PRO{"  Y  "}TRADING EN <span className="ticker-live">VIVO</span>
             {"  ◆  "}
             <span className="ticker-highlight">NASDAQ 100 FUTURES</span>
             {"  ◆  "}MENTORÍA 1 A 1{"  ◆  "}

@@ -1241,6 +1241,7 @@ input {
   color: var(--text);
   font-size: 14px;
   line-height: 1.5;
+  white-space: pre-line;
 }
 .wizard-benefits svg {
   flex: none;
@@ -1259,6 +1260,19 @@ input {
   color: var(--gold-light);
   font-size: 12px;
   font-weight: 700;
+}
+.wizard-steps li > div {
+  min-width: 0;
+}
+.wizard-step-title,
+.wizard-step-detail {
+  display: block;
+}
+.wizard-step-detail {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
 }
 .wizard-tagline {
   margin: 22px 0 0;
@@ -1288,6 +1302,18 @@ input {
   font-size: 14px;
   line-height: 1.5;
   margin: 8px 0 0;
+}
+.wizard-guarantee p {
+  white-space: pre-line;
+}
+.wizard-guarantee-title,
+.wizard-guarantee-detail {
+  display: block;
+}
+.wizard-guarantee-detail {
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1.45;
 }
 .wizard-price strong {
   display: block;
