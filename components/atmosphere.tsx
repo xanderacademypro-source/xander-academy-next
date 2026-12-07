@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 export function Ticker() {
   const text =
-    "XANDER ACADEMY PRO  ◆  TRADING EN VIVO  ◆  NASDAQ 100 FUTURES  ◆  MENTORÍA 1 A 1  ◆  DISCIPLINA Y ESTRATEGIA  ◆  ";
+    "XANDER ACADEMY PRO  Y  TRADING EN VIVO  ◆  NASDAQ 100 FUTURES  ◆  MENTORÍA 1 A 1  ◆  DISCIPLINA Y ESTRATEGIA  ◆  ";
   return (
     <div className="ticker" aria-hidden="true">
       <div className="ticker-track">
