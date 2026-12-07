@@ -9,8 +9,8 @@ const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
 });
 export const metadata: Metadata = {
-  title: "Xander Academy Pro | Trading con propósito",
-  description: "Conecta con Xander Academy Pro y postula a la mentoría personalizada de trading.",
+  title: "Xander Academy | Trading con propósito",
+  description: "Conecta con Xander Academy y postula a la mentoría personalizada de trading.",
 };
 export const viewport: Viewport = { themeColor: "#050505", colorScheme: "dark" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -67,7 +67,7 @@ export function HomeLinks() {
   }
 
   return (
-    <section className="links-section reveal delay-one" aria-label="Enlaces de Xander Academy Pro">
+    <section className="links-section reveal delay-one" aria-label="Enlaces de Xander Academy">
       <div className="section-heading">
         <span>EXPLORA LA ACADEMIA</span>
         <span>✦</span>

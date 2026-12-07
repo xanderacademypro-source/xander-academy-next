@@ -27,7 +27,7 @@ export default function Page() {
         </header>
         <HomeLinks />
         <footer className="site-footer">
-          <span>DISCIPLINA · CRITERIO PROPIO · EVOLUCIÓN CONSTANTE</span>
+          <span>DISCIPLINA · CRITERIO PROPIO </span>
           <p>
             El trading implica riesgos. El contenido es educativo y no constituye asesoramiento
             financiero.

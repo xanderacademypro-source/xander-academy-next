@@ -117,7 +117,7 @@ export const applicationQuestions: readonly ApplicationQuestion[] = [
   {
     key: "decision",
     type: "choice",
-    body: "Recuerda que mi mentoría tiene una garantía clara: Si no lo logramos en los 3 meses que dura la mentoría, trabajo gratis contigo hasta lograrlo.",
+    body: "Recuerda que mi mentoría tiene una garantía clara: Si al finalizar los 3 meses has cumplido con el programa, asistido a las sesiones y realizado las actividades establecidas, pero todavía necesitas reforzar los objetivos de aprendizaje, extenderé tu acompañamiento durante 30 días adicionales sin costo",
     options: [
       "Estoy de acuerdo con la garantía",
       "Estoy listo y me gustaría agendar una llamada contigo",
