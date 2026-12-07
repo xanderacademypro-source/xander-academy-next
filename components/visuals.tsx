@@ -1,18 +1,45 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 export function Ticker() {
+  const tickerRef = useRef<HTMLDivElement>(null);
+  const copyRef = useRef<HTMLSpanElement>(null);
+  const [layout, setLayout] = useState({ copies: 2, width: 0 });
+
+  useEffect(() => {
+    const ticker = tickerRef.current;
+    const copy = copyRef.current;
+    if (!ticker || !copy) return;
+
+    const updateLayout = () => {
+      const width = copy.getBoundingClientRect().width;
+      if (!width) return;
+      const copies = Math.max(2, Math.ceil(ticker.clientWidth / width) + 1);
+      setLayout((current) =>
+        current.copies === copies && current.width === width ? current : { copies, width },
+      );
+    };
+
+    const observer = new ResizeObserver(updateLayout);
+    observer.observe(ticker);
+    observer.observe(copy);
+    updateLayout();
+    return () => observer.disconnect();
+  }, []);
+
+  const trackStyle = layout.width
+    ? ({ "--ticker-distance": `-${layout.width}px` } as CSSProperties)
+    : undefined;
+
   return (
-    <div className="ticker" aria-hidden="true">
-      <div className="ticker-track">
-        {[0, 1].map((copy) => (
-          <span key={copy}>
-            XANDER ACADEMY PRO{"  Y  "}TRADING EN <span className="ticker-live">VIVO</span>
-            {"  ◆  "}
-            <span className="ticker-highlight">NASDAQ 100 FUTURES</span>
-            {"  ◆  "}MENTORÍA 1 A 1{"  ◆  "}
-            <span className="ticker-highlight">DISCIPLINA Y VISIÓN</span>
+    <div className="ticker" ref={tickerRef} aria-hidden="true">
+      <div className="ticker-track" style={trackStyle}>
+        {Array.from({ length: layout.copies }, (_, copy) => (
+          <span className="ticker-copy" key={copy} ref={copy === 0 ? copyRef : undefined}>
+            XANDER ACADEMY{"  ◆  "}TRADING EN <span className="ticker-live">VIVO</span>
+            {"  ◆  "}MENTORIA 1 A 1{"  ◆  "}
+            <span className="ticker-highlight">DISCIPLINA Y CRITERIO PROPIO</span>
             {"  ◆  "}
           </span>
         ))}

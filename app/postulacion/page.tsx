@@ -6,8 +6,8 @@ import { ApplicationExperience } from "@/components/application-form";
 import { MentorPortrait } from "@/components/mentor-portrait";
 
 export const metadata: Metadata = {
-  title: "Postulación a mentoría 1 a 1 | Xander Academy Pro",
-  description: "Postula a la mentoría personalizada de Xander Academy Pro.",
+  title: "Postulación a mentoría 1 a 1 | Xander Academy",
+  description: "Postula a la mentoría personalizada de Xander Academy.",
 };
 
 export default function PostulacionPage() {
